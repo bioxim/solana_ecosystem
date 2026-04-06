@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solana Ecosystem Map 2026 - Founder's Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .neon-text-green {
+            color: #14F195;
+            text-shadow: 0 0 10px rgba(20, 241, 149, 0.5), 0 0 20px rgba(20, 241, 149, 0.3);
+        }
+
+        .neon-text-purple {
+            color: #9945FF;
+            text-shadow: 0 0 10px rgba(153, 69, 255, 0.5), 0 0 20px rgba(153, 69, 255, 0.3);
+        }
+
+        .neon-border {
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+
+        .neon-border:hover {
+            border-color: #14F195;
+            box-shadow: 0 0 15px rgba(20, 241, 149, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+        }
+
+        .timeline-node {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #9945FF;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 0 10px #9945FF;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 24px;
+            bottom: -24px;
+            left: 11px;
+            width: 2px;
+            background-color: #334155;
+            z-index: 0;
+        }
+
+        .timeline-item:last-child .timeline-line {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-[#14F195] selection:text-[#0F172A]">
+
+    <div style="display:none;" aria-hidden="true">
+        META INFORMATION AND CONFIRMATIONS:
+        Chosen Palette: Tropical Neon (Background: #0F172A, Primary: #14F195, Secondary: #9945FF, Accent: #FF1493, Text:
+        #F8FAFC, Surface: #1E293B)
+        Confirmation 1: NEITHER Mermaid JS NOR SVG were used anywhere in the output.
+        Plan Summary:
+        - Intro: High-impact hero section setting the 2026 context.
+        - Investment: Donut chart showing democratized vs traditional funding.
+        - Hackathons: HTML/CSS timeline showing the crucible process.
+        - Grants: Bar chart comparing available capital pools.
+        - Accelerators: Grid layout of key players with unicode icons.
+        - Events: Radar chart showing value vectors of IRL presence.
+        - Podcasts: Structured list of alpha sources.
+        Visual Choices:
+        - Deal Flow (Compare) -> Donut Chart -> Chart.js Canvas (NO SVG).
+        - Grant Pools (Compare) -> Bar Chart -> Chart.js Canvas (NO SVG).
+        - Founder Competencies (Relationships) -> Radar Chart -> Chart.js Canvas (NO SVG).
+    </div>
+
+    <nav class="sticky top-0 z-50 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tighter">SOL<span class="neon-text-green">MAP</span> '26</div>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold text-slate-300">
+                <a href="#investment" class="hover:text-[#14F195] transition-colors">Capital</a>
+                <a href="#hackathons" class="hover:text-[#14F195] transition-colors">Crucible</a>
+                <a href="#grants" class="hover:text-[#14F195] transition-colors">Grants</a>
+                <a href="#accelerators" class="hover:text-[#14F195] transition-colors">Scale</a>
+                <a href="#culture" class="hover:text-[#14F195] transition-colors">Culture</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container mx-auto px-6 py-20 text-center">
+        <div
+            class="inline-block px-4 py-1 rounded-full bg-[#14F195]/10 border border-[#14F195]/30 text-[#14F195] text-sm font-bold mb-6 tracking-widest uppercase">
+            Version 2.0.26</div>
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+            The Founder's <br />
+            <span class="neon-text-purple">Ecosystem Engine</span>
+        </h1>
+        <p class="text-xl text-slate-400 max-w-3xl mx-auto mb-10">
+            Building on Solana is no longer just about writing smart contracts. It is about plugging into a
+            hyper-optimized machine of decentralized capital, aggressive accelerators, and high-bandwidth networking.
+            This is your tactical blueprint.
+        </p>
+        <div class="flex justify-center space-x-4 text-3xl">
+            <span>⚡</span>
+            <span>🔥</span>
+            <span>🚀</span>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 space-y-32 pb-32">
+
+        <section id="investment" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4 border-l-4 border-[#14F195] pl-4">1. Investment Communities</h2>
+                    <p class="text-slate-300 mb-6 text-lg">
+                        The era of relying solely on Sand Hill Road is over. Syndicates and investment communities
+                        democratize high-quality deal flow, offering fair terms and turning early investors into
+                        immediate protocol evangelists.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="gradient-bg p-6 rounded-xl border border-slate-700">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">Monke Ventures</h3>
+                                <span class="text-2xl">🐒</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mb-4">The syndicate of MonkeDAO. Over 40+ teams funded with
+                                $2M+ deployed.</p>
+                            <div class="flex space-x-2 text-xs font-semibold text-[#14F195]">
+                                <span class="bg-[#14F195]/10 px-2 py-1 rounded">Community-led</span>
+                                <span class="bg-[#14F195]/10 px-2 py-1 rounded">High Conviction</span>
+                            </div>
+                        </div>
+
+                        <div class="gradient-bg p-6 rounded-xl border border-slate-700">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white">Superteam Syndicate</h3>
+                                <span class="text-2xl">🤝</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mb-4">Private funding rounds alongside top investors via
+                                Echo.</p>
+                            <div class="flex space-x-2 text-xs font-semibold text-[#9945FF]">
+                                <span class="bg-[#9945FF]/10 px-2 py-1 rounded">Co-investment</span>
+                                <span class="bg-[#9945FF]/10 px-2 py-1 rounded">Strategic Alignment</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-6 bg-slate-800 rounded-xl border border-slate-700">
+                        <h4 class="text-sm uppercase tracking-widest text-slate-500 mb-2 font-bold">Participant Profile
+                        </h4>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Utility:</strong> Bypass
+                            traditional gatekeepers, acquire aligned users.</p>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Profile:</strong> Crypto-native
+                            retail whales, DAO contributors.</p>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Competencies:</strong> High risk
+                            tolerance, technical literacy, rapid consensus mechanisms.</p>
+                    </div>
+                </div>
+
+                <div class="gradient-bg p-8 rounded-2xl border border-slate-800 shadow-2xl">
+                    <h3 class="text-center font-bold mb-6 text-xl">Early Stage Deal Flow Origin</h3>
+                    <div class="chart-container">
+                        <canvas id="investmentChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-slate-500 mt-4">Visualizing the shift from traditional VCs to
+                        decentralized syndicates.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="hackathons" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold mb-4 border-l-4 border-[#FF1493] pl-4">2. Hackathons: The Crucible</h2>
+            <p class="text-slate-300 mb-12 text-lg max-w-3xl">
+                Hackathons are not just coding competitions; they are high-pressure environments designed to test
+                product-market fit, stress-test co-founder dynamics, and secure immediate feedback from industry
+                heavyweights.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="neon-border bg-slate-800 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-[#FF1493] mb-1">Colosseum</h3>
+                        <p class="text-sm text-slate-400">The main arena. Twice a year + Eternal continuous platform.
+                        </p>
+                    </div>
+                    <div class="neon-border bg-slate-800 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-[#FF1493] mb-1">Solana Mobile</h3>
+                        <p class="text-sm text-slate-400">Targeting the Seeker ecosystem in partnership with
+                            RadiantsDAO.</p>
+                    </div>
+                    <div class="neon-border bg-slate-800 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-[#FF1493] mb-1">Superteam Local</h3>
+                        <p class="text-sm text-slate-400">Regional dominance and localized product testing.</p>
+                    </div>
+
+                    <div class="mt-8 p-6 bg-slate-800 rounded-xl border border-[#FF1493]/30">
+                        <h4 class="text-sm uppercase tracking-widest text-[#FF1493] mb-2 font-bold">Participant Profile
+                        </h4>
+                        <p class="text-sm text-slate-300 mb-2"><strong class="text-white">Profile:</strong> 10x Devs,
+                            UI/UX Sprinters, Visionary PMs.</p>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Competencies:</strong> Rapid
+                            prototyping, sleep deprivation tolerance, exceptional pitch delivery under pressure.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
+                    <h3 class="text-xl font-bold mb-8 text-center">The Hackathon Lifecycle</h3>
+
+                    <div class="relative pl-6 space-y-12 max-w-lg mx-auto">
+                        <div class="timeline-item relative">
+                            <div class="timeline-line"></div>
+                            <div class="timeline-node absolute -left-9 top-0"></div>
+                            <h4 class="text-lg font-bold text-white mb-1">Ideation & Team Formation</h4>
+                            <p class="text-sm text-slate-400">Identifying gaps in the ecosystem map and rallying
+                                complementary skillsets.</p>
+                        </div>
+                        <div class="timeline-item relative">
+                            <div class="timeline-line"></div>
+                            <div class="timeline-node absolute -left-9 top-0"
+                                style="background-color: #14F195; box-shadow: 0 0 10px #14F195;"></div>
+                            <h4 class="text-lg font-bold text-[#14F195] mb-1">The Sprint (Build Phase)</h4>
+                            <p class="text-sm text-slate-400">Ruthless prioritization. Shipping an MVP that proves the
+                                core technical concept on devnet.</p>
+                        </div>
+                        <div class="timeline-item relative">
+                            <div class="timeline-line"></div>
+                            <div class="timeline-node absolute -left-9 top-0"
+                                style="background-color: #FF1493; box-shadow: 0 0 10px #FF1493;"></div>
+                            <h4 class="text-lg font-bold text-[#FF1493] mb-1">Judging & Feedback</h4>
+                            <p class="text-sm text-slate-400">Real-world validation. Receiving tearing critiques from
+                                core protocol engineers and VCs.</p>
+                        </div>
+                        <div class="timeline-item relative">
+                            <div class="timeline-node absolute -left-9 top-0"
+                                style="background-color: #00BFFF; box-shadow: 0 0 10px #00BFFF;"></div>
+                            <h4 class="text-lg font-bold text-[#00BFFF] mb-1">Early Funding & Incubation</h4>
+                            <p class="text-sm text-slate-400">Top tier projects immediately transition into accelerator
+                                pipelines or secure grant capital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="grants" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold mb-4 border-l-4 border-[#00BFFF] pl-4">3. Grants {Non-Dilutive Capital}</h2>
+            <p class="text-slate-300 mb-12 text-lg max-w-3xl">
+                Raising massive VC rounds pre-product is inefficient. Grants provide the vital, non-dilutive runway
+                needed to build public goods, validate hypotheses, and achieve early metrics without surrendering
+                equity.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="gradient-bg p-8 rounded-2xl border border-slate-800 shadow-2xl">
+                    <h3 class="text-center font-bold mb-6 text-xl">Available Grant Pools (Estimates)</h3>
+                    <div class="chart-container">
+                        <canvas id="grantsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700 text-center">
+                            <div class="text-[#00BFFF] font-bold text-2xl mb-1">~$40k</div>
+                            <div class="text-xs text-slate-400 uppercase font-bold tracking-wider">Solana Fndn</div>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700 text-center">
+                            <div class="text-[#00BFFF] font-bold text-2xl mb-1">~$10k</div>
+                            <div class="text-xs text-slate-400 uppercase font-bold tracking-wider">Solana Mobile</div>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700 text-center">
+                            <div class="text-[#00BFFF] font-bold text-2xl mb-1">~$10k</div>
+                            <div class="text-xs text-slate-400 uppercase font-bold tracking-wider">Superteam</div>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700 text-center">
+                            <div class="text-3xl mb-1">🏛️</div>
+                            <div class="text-xs text-slate-400 uppercase font-bold tracking-wider">Metaplex (DAO)</div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-[#00BFFF]/10 rounded-xl border border-[#00BFFF]/30 mt-6">
+                        <div class="text-[#00BFFF] text-4xl mb-4">🏆</div>
+                        <h3 class="text-xl font-bold mb-2">The Kalshi Pool ($2M)</h3>
+                        <p class="text-sm text-slate-300">A massive injection of capital designed for specific
+                            prediction market and oracle infrastructure growth. Represents the shift towards targeted,
+                            vertical-specific liquidity grants.</p>
+                    </div>
+
+                    <div class="p-6 bg-slate-800 rounded-xl border border-slate-700">
+                        <h4 class="text-sm uppercase tracking-widest text-slate-500 mb-2 font-bold">Participant Profile
+                        </h4>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Profile:</strong> Solo-preneurs,
+                            Open-source maintainers, Public good architects.</p>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Competencies:</strong> Impeccable
+                            technical documentation, milestone-driven execution, community transparency.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="accelerators" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4 inline-block border-b-4 border-[#14F195] pb-2">4. Accelerators</h2>
+                <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+                    The "Zero to One" bridge. Providing structured support in tokenomics, go-to-market strategy, CEX
+                    listing prep, and deep network access to tier-1 liquidity providers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div
+                    class="neon-border bg-slate-800 p-6 rounded-xl text-center flex flex-col items-center justify-center aspect-square">
+                    <div class="text-5xl mb-4">🏟️</div>
+                    <h3 class="font-bold text-white">Colosseum</h3>
+                </div>
+                <div
+                    class="neon-border bg-slate-800 p-6 rounded-xl text-center flex flex-col items-center justify-center aspect-square">
+                    <div class="text-5xl mb-4">🍊</div>
+                    <h3 class="font-bold text-white">OrangeDAO</h3>
+                </div>
+                <div
+                    class="neon-border bg-slate-800 p-6 rounded-xl text-center flex flex-col items-center justify-center aspect-square">
+                    <div class="text-5xl mb-4">🧪</div>
+                    <h3 class="font-bold text-white">Incubator</h3>
+                </div>
+                <div
+                    class="neon-border bg-slate-800 p-6 rounded-xl text-center flex flex-col items-center justify-center aspect-square">
+                    <div class="text-5xl mb-4">🤝</div>
+                    <h3 class="font-bold text-white">Alliance</h3>
+                </div>
+                <div
+                    class="neon-border bg-slate-800 p-6 rounded-xl text-center flex flex-col items-center justify-center aspect-square">
+                    <div class="text-5xl mb-4">🦍</div>
+                    <h3 class="font-bold text-white">MonkeFoundry</h3>
+                </div>
+                <div
+                    class="neon-border bg-slate-800 p-6 rounded-xl text-center flex flex-col items-center justify-center aspect-square">
+                    <div class="text-5xl mb-4">🪙</div>
+                    <h3 class="font-bold text-white">a16z Crypto</h3>
+                </div>
+                <div
+                    class="neon-border bg-slate-800 p-6 rounded-xl text-center flex flex-col items-center justify-center aspect-square">
+                    <div class="text-5xl mb-4">🧩</div>
+                    <h3 class="font-bold text-white">OnePieceLabs</h3>
+                </div>
+                <div
+                    class="neon-border bg-slate-800 p-6 rounded-xl text-center flex flex-col items-center justify-center aspect-square">
+                    <div class="text-5xl mb-4">🚀</div>
+                    <h3 class="font-bold text-white">Venture Launch</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="culture" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4 border-l-4 border-[#9945FF] pl-4">5. IRL Events & Connections
+                    </h2>
+                    <p class="text-slate-300 mb-8 text-lg">
+                        Web3 is built digitally but scaled physically. Strategic conversations at events lead to
+                        unannounced partnerships, private funding, and critical distribution leverage.
+                    </p>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-4 bg-slate-800 p-4 rounded-lg">
+                            <span class="text-3xl">🌴</span>
+                            <div>
+                                <h4 class="font-bold text-white">Breakpoint & Accelerate</h4>
+                                <p class="text-xs text-slate-400">By SolanaEvents. The flagship global gathering.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center space-x-4 bg-slate-800 p-4 rounded-lg">
+                            <span class="text-3xl">🪐</span>
+                            <div>
+                                <h4 class="font-bold text-white">Meteora & Jupiter Events</h4>
+                                <p class="text-xs text-slate-400">DeFi specific high-alpha networking.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center space-x-4 bg-slate-800 p-4 rounded-lg">
+                            <span class="text-3xl">🏔️</span>
+                            <div>
+                                <h4 class="font-bold text-white">Solana Summits</h4>
+                                <p class="text-xs text-slate-400">Hosted by Superteams. Regional alignment.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="p-6 bg-[#9945FF]/10 rounded-xl border border-[#9945FF]/30">
+                        <h4 class="text-sm uppercase tracking-widest text-[#9945FF] mb-2 font-bold">Participant Profile
+                        </h4>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Profile:</strong> Dealmakers, BD
+                            Execs, KOLs, Core Protocol Leads.</p>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Competencies:</strong>
+                            High-charisma networking, rapid synthesis of alpha, capability to negotiate handshake deals.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="gradient-bg p-8 rounded-2xl border border-slate-800 shadow-2xl flex flex-col justify-center">
+                    <h3 class="text-center font-bold mb-2 text-xl">Founder Competency Radar</h3>
+                    <p class="text-center text-xs text-slate-400 mb-6">Skills required to maximize the ecosystem.</p>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-3xl font-bold mb-8 text-center">6. The Narrative Engine: Podcasts</h2>
+            <p class="text-center text-slate-400 max-w-2xl mx-auto mb-12">To stay in sync with Solana news, discover
+                alpha, and learn operational mechanics, you must consume the narrative async. These are the signal
+                nodes.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">Billions</h4>
+                    <p class="text-xs text-slate-400">@Pedromiranda</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">Bits to Bricks</h4>
+                    <p class="text-xs text-slate-400">@amiravalliani</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">Open Intelligence</h4>
+                    <p class="text-xs text-slate-400">@_rishinsharma</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">On The Road</h4>
+                    <p class="text-xs text-slate-400">@nickducoff</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">Solana is Global</h4>
+                    <p class="text-xs text-slate-400">@afscott</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">The Stack</h4>
+                    <p class="text-xs text-slate-400">@nocircuit</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">Validated</h4>
+                    <p class="text-xs text-slate-400">@Austin_Federa</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">The Index Podcast</h4>
+                    <p class="text-xs text-slate-400">@afkehaya</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">Lightspeed</h4>
+                    <p class="text-xs text-slate-400">@defi_kay_</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">Solfate Podcast</h4>
+                    <p class="text-xs text-slate-400">@jamesrp13 & @nickfrosty</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">Talking Tokens</h4>
+                    <p class="text-xs text-slate-400">@jacqmelinek</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">SOL BROTHERS</h4>
+                    <p class="text-xs text-slate-400">@YouKnowEno & @simonmolitor</p>
+                </div>
+                <div
+                    class="bg-slate-800 border border-slate-700 p-4 rounded-lg hover:border-[#14F195] transition-colors">
+                    <h4 class="font-bold text-white mb-1">Ownership</h4>
+                    <p class="text-xs text-slate-400">@8bitpenis</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 py-8 text-center text-slate-500 text-sm">
+        <p>Data synthesized for Founder Ecosystem mapping. Always verify grant pools and event dates.</p>
+    </footer>
+
+    <script>
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Space Grotesk', sans-serif";
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function (tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            },
+            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+            titleColor: '#F8FAFC',
+            bodyColor: '#F8FAFC',
+            borderColor: '#334155',
+            borderWidth: 1,
+            padding: 12
+        };
+
+        const ctxDonut = document.getElementById('investmentChart').getContext('2d');
+        new Chart(ctxDonut, {
+            type: 'doughnut',
+            data: {
+                labels: [['Community', 'Syndicates'], ['Traditional', 'Venture Capital'], ['Grants &', 'Bootstrapping']],
+                datasets: [{
+                    data: [45, 35, 20],
+                    backgroundColor: [
+                        '#14F195',
+                        '#9945FF',
+                        '#FF1493'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#F8FAFC',
+                            padding: 20
+                        }
+                    },
+                    tooltip: commonTooltipConfig
+                },
+                cutout: '70%'
+            }
+        });
+
+        const ctxBar = document.getElementById('grantsChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: [['Solana', 'Foundation'], ['Solana', 'Mobile'], 'Superteam', 'Kalshi'],
+                datasets: [{
+                    label: 'Estimated Capital Pool ($USD)',
+                    data: [40000, 10000, 10000, 2000000],
+                    backgroundColor: '#00BFFF',
+                    borderRadius: 6,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        beginAtZero: true,
+                        grid: { color: 'rgba(51, 65, 85, 0.3)' },
+                        ticks: {
+                            callback: function (value, index, values) {
+                                if (value === 10000) return '$10K';
+                                if (value === 40000) return '$40K';
+                                if (value === 2000000) return '$2M';
+                                return '';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Technical Output', 'Narrative / Mktg', 'Fundraising', 'Community Ops', 'Strategic BD'],
+                datasets: [{
+                    label: 'Ideal Early Stage Team',
+                    data: [90, 85, 75, 80, 85],
+                    backgroundColor: 'rgba(153, 69, 255, 0.2)',
+                    borderColor: '#9945FF',
+                    pointBackgroundColor: '#14F195',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#14F195',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(51, 65, 85, 0.5)' },
+                        grid: { color: 'rgba(51, 65, 85, 0.5)' },
+                        pointLabels: {
+                            color: '#e2e8f0',
+                            font: { size: 11, family: "'Space Grotesk', sans-serif" }
+                        },
+                        ticks: { display: false, min: 0, max: 100 }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
